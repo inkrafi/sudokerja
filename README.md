@@ -1,0 +1,53 @@
+# sudo kerja
+
+**Mulai dari nol, pulang bawa portofolio.** Game simulator 3D di browser untuk belajar kerja IT, dalam bahasa Indonesia.
+
+![Layar judul sudo kerja](sampul.png)
+
+Kamu mulai menganggur di kamar kos dengan laptop bekas. Pasang Ubuntu, kerjakan misi yang selalu mengajar dulu sebelum menguji, kumpulkan portofolio, lalu lamar kerja dan jalani masa percobaan di kantor.
+
+## Tujuh jalur, dari termudah
+
+1. GTM Engineer (revenue dan marketing engineer)
+2. Product Engineer
+3. AI Engineer (termasuk prompt engineer)
+4. Forward Deployed Engineer
+5. Keamanan Siber
+6. Platform Engineer
+7. AI Architect
+
+Totalnya 76 misi. Perusahaan, data, dan sasaran latihan di dalam game semuanya tiruan. Uji keamanan hanya boleh dilakukan pada sistem yang memberimu izin.
+
+## Menjalankan di komputer sendiri
+
+Semua berkas statis, tanpa proses build. Dari folder ini:
+
+```bash
+python3 -m http.server 8000
+```
+
+Lalu buka http://localhost:8000.
+
+## Menerbitkan
+
+1. **Netlify Drop**: buka app.netlify.com/drop, lalu seret folder ini.
+2. **GitHub Pages**: buka Settings > Pages di repo ini, pilih branch `main` dan folder `/ (root)`.
+3. **Cloudflare Pages**: pilih "Upload assets", lalu unggah folder ini.
+
+`index.html` harus berada di folder paling atas.
+
+## Alamat di kartu bagikan
+
+Setelah situsmu aktif, alamatnya muncul otomatis di kartu dan teks yang dibagikan pemain.
+Kalau mau memakai alamat lain, isi `TAUTAN` di baris kedua `porto.js`.
+
+## Data pemain
+
+Kemajuan, nama, dan karya hanya tersimpan di browser masing-masing pemain.
+Satu-satunya permintaan ke luar situsmu adalah huruf dari Google Fonts. Kalau gagal dimuat, permainan memakai huruf bawaan perangkat.
+
+## Pustaka pihak ketiga
+
+- three.js r158, lisensi MIT (`three.min.js`)
+- sql.js, lisensi MIT, berisi SQLite yang domain publik (`sql-asm.js`)
+- Schibsted Grotesk dan JetBrains Mono, SIL Open Font License

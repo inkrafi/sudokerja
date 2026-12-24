@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratinjau latihan</title>
+<style id="gaya"></style>
+</head>
+<body>
+<script>
+/* Bingkai latihan web: menerima kode pemain dari halaman permainan, menampilkannya, lalu menjalankan pemeriksaan. */
+(() => {
+  const kirim=o=>parent.postMessage(o,'*'), teks=v=>{ if (typeof v==='string') return v; if (v instanceof Error) return v.name+': '+v.message; try { return JSON.stringify(v); } catch { return String(v); } };
+  let awal=performance.now(); window.__jaga=()=>{ if (performance.now()-awal>1500) throw new Error('Perulangan berjalan terlalu lama, jadi dihentikan'); }; const segar=()=>{ awal=performance.now(); }; for (const e of ['click','input','submit','keydown','change']) addEventListener(e,segar,true);
+  for (const j of ['log','warn','error','info']) { const a=console[j]; console[j]=(...x)=>{ kirim({k:'log',j,t:x.map(teks).join(' ')}); a.apply(console,x); }; }
+  window.alert=t=>kirim({k:'log',j:'info',t:'alert: '+t}); window.confirm=()=>true; window.prompt=()=>null;
+  addEventListener('error',e=>kirim({k:'galat',t:e.message+(e.lineno&&e.filename===''?'':'')})); addEventListener('unhandledrejection',e=>kirim({k:'galat',t:teks(e.reason)}));
+  addEventListener('submit',e=>setTimeout(()=>{ if (!e.defaultPrevented) kirim({k:'log',j:'warn',t:'Formulir terkirim dan halaman akan dimuat ulang. Pakai event.preventDefault() untuk menahannya.'}); }),true); document.addEventListener('submit',e=>{ if (!e.defaultPrevented) { e.preventDefault(); e.__lolos=true; } }); document.addEventListener('click',e=>{ const b=e.target.closest?.('button,input'); if (b?.form&&b.type==='submit'&&!e.defaultPrevented) { e.preventDefault(); if (b.form.noValidate||b.formNoValidate||b.form.reportValidity()) b.form.dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true,submitter:b})); return; } /* kejadian submit dibuat sendiri supaya jalan juga di bingkai tanpa izin formulir */ const a=e.target.closest?.('a[href]'); if (a&&!e.defaultPrevented) { e.preventDefault(); const h=a.getAttribute('href'); if (h[0]==='#'&&h.length>1) document.querySelector(h)?.scrollIntoView(); } });
+  const fk=HTMLElement.prototype.focus; let fokus=null; HTMLElement.prototype.focus=function(...a) { fokus=this; if (document.hasFocus()) return fk.apply(this,a); }; // bingkai tertutup tidak selalu mendapat fokus asli
+  const jalan=s=>{ const x=document.createElement('script'); x.textContent=s; document.body.append(x); x.remove(); };
+  const tidur=ms=>new Promise(r=>setTimeout(r,ms)); let okLebar=null;
+  const T={ $:q=>document.querySelector(q), $$:q=>[...document.querySelectorAll(q)], tidur, gaya:(e,p)=>getComputedStyle(e).getPropertyValue(p), kotak:e=>e.getBoundingClientRect(), teks:()=>document.body.innerText, fokus:()=>fokus,
+    klik:async e=>{ if (!e) throw 'elemen yang mau diklik tidak ada'; segar(); e.click(); await tidur(30); }, isi:async(e,v)=>{ if (!e) throw 'kotak isian tidak ada'; segar(); e.focus(); e.value=v; e.dispatchEvent(new Event('input',{bubbles:true})); e.dispatchEvent(new Event('change',{bubbles:true})); await tidur(10); }, kirim:async e=>{ if (!e) throw 'formulir tidak ada'; segar(); const v=new Event('submit',{bubbles:true,cancelable:true}); e.dispatchEvent(v); await tidur(30); return v.defaultPrevented&&!v.__lolos; },
+    lebar:w=>new Promise(r=>{ okLebar=r; kirim({k:'lebar',w}); }) };
+  addEventListener('message',async e=>{ const d=e.data||{}; if (d.k==='lebar-ok') return okLebar&&okLebar(); if (d.k!=='mulai') return;
+    document.getElementById('gaya').textContent=d.css; document.body.innerHTML=d.html; segar(); if (d.js.trim()) jalan(d.js); await tidur(20); kirim({k:'jalan'});
+    if (d.uji) { const c=[]; window.__T=T; for (const [n,s] of d.uji) { segar(); window.__u=null; try { jalan('window.__u=('+s+')'); const v=window.__u?await window.__u(T):'Pemeriksaan tidak bisa berjalan di browser ini'; c.push({n,ok:v===true,k:typeof v==='string'?v:''}); } catch (x) { c.push({n,ok:false,k:teks(x)}); } } kirim({k:'hasil',c}); } });
+  kirim({k:'siap'});
+})();
+</script>
+</body>
+</html>

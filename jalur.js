@@ -1,5 +1,12 @@
 /* Tujuh jalur karier dari yang termudah sampai tersulit (urutan objek JALUR = urutan di layar), sumber risetnya, orang-orang dalam cerita, dan lowongan tiruan. */
 const SUMBER={
+  upah:['Kompas, upah tukang dan kuli per hari (2025)','https://www.kompas.com/properti/read/2025/10/09/103000821/berapa-upah-tukang-dan-kuli-bangunan-per-hari-ini-kisarannya'],
+  ojol:['Katadata, riset pendapatan bersih driver ojol (2026)','https://katadata.co.id/digital/startup/6ae97daa05622/riset-mayoritas-driver-ojol-berpendapatan-bersih-di-bawah-rp-100-ribu-per-hari'],
+  kosan:['Mojok, harga kos di Jogja','https://mojok.co/terminal/kos-murah-jogja-makin-susah-600-ribu-cuma-dapat-seadanya/'],
+  kdn:['KDnuggets, keahlian AI di lowongan kerja','https://www.kdnuggets.com/the-ai-skills-that-actually-show-up-in-job-postings-right-now'],
+  so26:['Survei developer Stack Overflow 2026','https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/'],
+  wefid:['Katadata, profesi yang makin dibutuhkan di Indonesia','https://katadata.co.id/digital/teknologi/6b15a03db6edf/wef-ungkap-profesi-teknologi-yang-makin-dibutuhkan-di-indonesia-di-era-ai'],
+  tirto:['Tirto, penipuan lowongan kerja','https://tirto.id/job-scam-mengintai-di-media-sosial-solusi-struktural-mendesak-hqxG'],
   wef:['World Economic Forum, Future of Jobs 2025','https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/'],
   bls:['Biro Statistik Tenaga Kerja AS, proyeksi 2024 sampai 2034','https://www.bls.gov/emp/tables/fastest-growing-occupations.htm'],
   blsk:['Biro Statistik Tenaga Kerja AS, analis keamanan','https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm'],
@@ -71,6 +78,8 @@ const JALUR={
     nyata:[['Tulis satu catatan keputusan arsitektur untuk proyekmu, lengkap dengan pilihan yang ditolak','https://adr.github.io/'],['Bangun sendiri satu asisten yang menjawab dari dokumen, lalu ukur biaya dan ketepatannya','https://huggingface.co/learn'],['Pelajari cara sistem besar tetap berdiri saat ramai','https://sre.google/books/']]}
 };
 const ORANG={
+  darto:{n:'Pak Darto',p:'Mandor bangunan',w:{kulit:3,gaya:0,rambut:0,baju:2}},
+  mentor:{n:'Kak Intan',p:'Pengajar kelas malam, engineer AI',w:{kulit:2,gaya:3,rambut:0,baju:1}},
   rani:{n:'Mbak Rani',p:'Tetangga kos, engineer senior',w:{kulit:2,gaya:4,rambut:2,baju:1,kaca:1}},
   ibu:{n:'Ibu',p:'Di kampung',w:{kulit:2,gaya:4,rambut:3,baju:2}},
   bukos:{n:'Bu Kos',p:'Pemilik kos',w:{kulit:3,gaya:3,rambut:0,baju:2}},
@@ -104,6 +113,17 @@ const KOMPAS=[
   ['Sebuah chatbot menjawab dengan sangat yakin, tapi salah.',[['Aku ukur seberapa sering ia salah',{ai:2}],['Aku pancing supaya ia membocorkan sesuatu',{aman:2}],['Aku tanya kenapa ia dirancang boleh menjawab tanpa sumber',{arsi:2}],['Aku hitung berapa pembeli yang pergi gara-gara itu',{gtm:2}]]],
   ['Jam dua pagi, aplikasi tempatmu bekerja mati.',[['Deg-degan, tapi seru. Aku bangun',{plat:2,aman:1}],['Aku ingin merancangnya supaya tidak bisa mati begitu saja',{arsi:2,ai:1}],['Aku cari tahu siapa yang paling terganggu dan kabari mereka',{prod:2,fde:1}]]]
 ];
+/* kelas tambahan. siap: sudah bisa dimainkan. Yang gratis selalu cukup untuk melamar, yang berbayar memperdalam */
+const KELAS=[
+  {id:'k1',judul:'Berapa sebenarnya upahmu per jam?',harga:0,menit:12,isi:'Python dan data upah harianmu sendiri. Kamu menghitung kerja mana yang paling menguntungkan setelah ongkos.',kenapa:'Memilih ukuran yang jujur dipakai di semua pekerjaan data, dari laporan toko sampai biaya server.',siap:1},
+  {id:'inggris',judul:'Bahasa Inggris untuk membaca dokumentasi',harga:0,menit:15,isi:'Membaca pesan galat, README, dan tiket kerja tanpa menerjemahkan kata per kata.',kenapa:'Dokumentasi alat baru hampir selalu terbit dalam bahasa Inggris lebih dulu.'},
+  {id:'periksa',judul:'Memeriksa kode buatan AI',harga:0,menit:15,isi:'Menemukan yang salah dari kode yang kelihatannya benar, lalu menulis uji yang membuktikannya.',kenapa:'Banyak developer memakai AI, tetapi hanya sedikit yang percaya begitu saja. Yang bisa memeriksa yang dicari.',s:'so26'},
+  {id:'cv',judul:'CV satu halaman dan wawancara',harga:0,menit:12,isi:'Mengubah misi yang kamu kerjakan menjadi kalimat CV yang jujur dan bisa dibuktikan.',kenapa:'Pemula sekarang diminta menunjukkan aplikasi yang jalan, bukan daftar kursus.',s:'gov'},
+  {id:'k2',judul:'Menguji agen AI sebelum dilepas',harga:150000,menit:18,isi:'Membaca jejak langkah agen, menandai langkah berbahaya, lalu memasang gerbang rilis.',kenapa:'Pengujian AI diminta di sekitar 56% lowongan AI engineer, dan agen di sekitar separuhnya.',s:'kdn',siap:1},
+  {id:'mcp',judul:'Membuat server alat untuk agen (MCP)',harga:150000,menit:20,isi:'Menyambungkan agen ke data warung dengan izin yang dibatasi.',kenapa:'Agen baru berguna kalau bisa memakai alat dengan aman.'},
+  {id:'pg',judul:'PostgreSQL untuk aplikasi sungguhan',harga:175000,menit:20,isi:'Indeks, transaksi, dan migrasi tanpa mematikan aplikasi.',kenapa:'PostgreSQL dipakai lebih dari separuh developer di survei terbaru.',s:'so26'},
+  {id:'capstone',judul:'Proyek besar: aplikasi kerja harian',harga:350000,menit:45,isi:'Satu aplikasi utuh: basis data, halaman, agen pembantu, uji otomatis, dan rilis.',kenapa:'Satu proyek utuh yang bisa dibuka lebih kuat daripada sepuluh sertifikat.',s:'gov'}
+];
 const TOKO=[
   ['tanaman','Tanaman sirih gading',45000,'Hijau, tahan lupa disiram.'],
   ['lampu','Lampu tumblr',60000,'Kamar langsung hangat di malam hari.'],
@@ -115,10 +135,13 @@ const TOKO=[
   ['kopi','Alat seduh kopi',160000,'Uapnya mengepul di meja.'],
   ['monitor','Monitor kedua',650000,'Kode di kiri, catatan di kanan.'],
   ['makan','Mangkuk makan Oyen',35000,'Oyen pindah tidur ke kamarmu.'],
-  ['kos','Bayar kos bulan ini',600000,'Bu Kos tersenyum lebih lebar.']
+  ['kos','Kos sebulan di muka',600000,'Lebih hemat Rp85.000 daripada bayar mingguan. Bu Kos tersenyum lebih lebar.']
 ];
 /* cap: id → [tulisan besar, tulisan kecil, bentuk, tinta, cara mendapatkannya] */
 const CAP={
+  harian:['KERJA HARIAN','upah pertama','kotak','hijau','Menerima upah harian pertama'],
+  balik:['TITIK BALIK','laptop menang','bulat','merah','Satu proyek IT dibayar lebih besar daripada upah sehari serabutan'],
+  waspada:['TIDAK TERTIPU','baca dulu','kotak','biru','Membongkar iklan bootcamp palsu'],
   pasang:['TERPASANG','Ubuntu 26.04 LTS','kotak','biru','Memasang sistem operasi sendiri'],
   pertama:['MISI PERTAMA','selesai dikerjakan','bulat','merah','Menyelesaikan satu misi'],
   dasar:['LULUS DASAR','enam misi','kotak','ungu','Menyelesaikan semua misi dasar'],

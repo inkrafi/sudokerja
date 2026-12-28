@@ -16,7 +16,7 @@ Kamu mulai menganggur di kamar kos dengan laptop bekas. Pasang Ubuntu, kerjakan 
 6. Platform Engineer
 7. AI Architect
 
-Totalnya 78 misi, termasuk dua kelas tambahan. Siang hari pemain bisa kerja harian dalam 3D (kuli bangunan dan driver ojol) untuk membiayai hidup dan kelas berbayar uang permainan. Perusahaan, data, dan sasaran latihan di dalam game semuanya tiruan. Uji keamanan hanya boleh dilakukan pada sistem yang memberimu izin.
+Totalnya 78 misi, termasuk dua kelas tambahan. Siang hari pemain bisa kerja harian dalam 3D (kuli bangunan dan driver ojol) untuk membiayai hidup dan kelas berbayar uang permainan. Di tempat kerja itu juga pemain bertemu orang-orang yang nanti menjadi kliennya, sampai akhirnya berpamitan karena diterima kerja. Perusahaan, data, dan sasaran latihan di dalam game semuanya tiruan. Uji keamanan hanya boleh dilakukan pada sistem yang memberimu izin.
 
 ## Menjalankan di komputer sendiri
 

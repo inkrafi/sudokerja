@@ -45,7 +45,7 @@ const KOTA=(()=>{ const N=[[0,0,'Pasar'],[62,0,'Kampus'],[126,-4,'Stasiun'],[188
   return {N,R,lampu:[5,6,10],cari:(a,b)=>R.find(r=>r.a===a&&r.b===b||r.a===b&&r.b===a)}; })();
 const LAJU={besar:[12.5,8,4.2],biasa:[10.5,7,4.2],gang:[6.5,6.5,6.5]}, KM=.02, MENIT=.4; // satu detik bermain = 0,4 menit
 function Ojol({hujan=0,benih=1,tenaga=80}={}) {
-  const r=acakBenih(benih), O={ hujan, di:4, macet:[], tutup:-1, ke:0, order:[], menit:0, jumlah:3, lubang:0, tolak:0 };
+  const r=acakBenih(benih), O={ hujan, di:4, macet:[], tutup:-1, ke:0, order:[], menit:0, jumlah:3, lubang:0, tolak:0, tamu:'' };
   const lepas=(l)=>l[Math.floor(r()*l.length)];
   const aduk=()=>{ O.macet=KOTA.R.map(e=>{ const x=r(); return e.j==='besar'?(x<.55?2:x<.85?1:0):e.j==='biasa'?(x<.12?2:x<.45?1:0):0; }); const g=KOTA.R.filter(e=>e.j==='gang'); O.tutup=r()<.55?lepas(g).i:-1; };
   O.laju=e=>LAJU[e.j][O.macet[e.i]]*(hujan===2?.92:1);
@@ -58,7 +58,7 @@ function Ojol({hujan=0,benih=1,tenaga=80}={}) {
   const NAMA=['Sari','Bimo','Ratih','Dimas','Ayu','Yoga','Lina','Fajar','Wulan','Reza'];
   /* tawaran: urutan pertama sengaja yang terpendek paling lambat, urutan kedua kebalikannya */
   O.tawar=()=>{ const jenis=lepas(['penumpang','penumpang','makanan','paket']), nama=lepas(NAMA); let c=null; for (let i=0;i<260;i++) { aduk(); const jarak=KOTA.R.filter(e=>e.i!==O.tutup&&(e.a===O.di||e.b===O.di)), e=lepas(jarak), dari=r()<.35?O.di:(e.a===O.di?e.b:e.a), ke=Math.floor(r()*12); if (ke===dari||ke===O.di) continue; const P=O.pilihan(dari,ke); if (P.length<2||P[0].m<112||P[0].m>255) continue; const cepat=P.slice().sort((x,y)=>x.t-y.t)[0], beda=P[0].t/cepat.t; const mau=O.order.length===0?beda>1.22:O.order.length===1?beda===1&&P[1].t/P[0].t>1.12:true; c={dari,ke,P,cepat}; if (mau) break; }
-    const jemput=(c.dari===O.di?70:O.panjang(O.rute(O.di,c.dari,e=>e.p)))*KM*(.35+r()*.75), km=c.P[0].km, kali=hujan===2?1.25:1, ongkos=Math.round((km<=4?10500:10500+(km-4)*2650)*kali/500)*500; return O.kini={...c,jenis,nama,jemput,km,ongkos,menitJemput:jemput*2.4+1,rng:r()}; };
+    const jemput=(c.dari===O.di?70:O.panjang(O.rute(O.di,c.dari,e=>e.p)))*KM*(.35+r()*.75), km=c.P[0].km, kali=hujan===2?1.25:1, ongkos=Math.round((km<=4?10500:10500+(km-4)*2650)*kali/500)*500; O.kini={...c,jenis,nama:'Kak '+nama,jemput,km,ongkos,menitJemput:jemput*2.4+1,rng:r()}; /* order kedua bisa jadi seseorang yang nanti kamu temui lagi */ if (O.tamu&&O.order.length===1) { const n=ORANG[O.tamu].n; Object.assign(O.kini,{jenis:'penumpang',tokoh:O.tamu,nama:/^(Pak|Bu) /.test(n)?n:'Kak '+n}); } return O.kini; };
   O.lewati=()=>{ O.tolak++; O.menit+=3; return O.tawar(); };
   /* hasil satu perjalanan. d: {detik, nabrak, lubang, langgar} */
   O.sampai=(pil,d)=>{ const w=O.kini, menit=d.detik*MENIT, ideal=w.cepat.t*1.12*MENIT, telat=Math.max(0,menit/ideal-1.12); O.lubang+=d.lubang; const b=Math.max(2,Math.min(5,5-d.nabrak*.6-d.lubang*.2-d.langgar*.8-Math.min(1.2,telat*1.6))), tip=b>=4.75&&w.rng>.35?w.rng>.75?5000:2000:0; const x={...w,pil,menit,bintang:Math.round(b*10)/10,tip,tercepat:pil.t<=w.cepat.t*1.03,hemat:(pil.t-w.cepat.t)*MENIT,...d}; O.order.push(x); O.menit+=menit+w.menitJemput; O.di=w.ke; return x; };
@@ -72,7 +72,7 @@ const LANGIT=['cerah','mendung','hujan'];
 const Hari={
   cuaca:(h=G.hari)=>{ if (h<=2) return 0; const x=acakBenih(h*13+5); x(); const v=x(); return v<.6?0:v<.82?1:2; },
   pagi:()=>G.siap&&G.jam<11&&G.kerjaHari!==G.hari,
-  wajib:()=>Hari.pagi()&&!G.kerja[G.jalur],
+  wajib:()=>Hari.pagi()&&!Object.keys(G.kerja).length,
   catat(t,n) { G.uang=Math.max(0,G.uang+n); G.kas.push([G.hari,t,n]); if (G.kas.length>40) G.kas.splice(0,G.kas.length-40); },
   lemah:()=>G.tenaga<25,
   terima(h) { const net=h.baris.reduce((a,x)=>a+x[1],0), nama=JOB[h.job].n; Hari.catat(nama,net); G.kerjaHari=G.hari; G.jam=h.job==='kuli'&&h.capek<30?14:17; G.tenaga=Math.max(0,G.tenaga-h.capek); G.kali[h.job]=(G.kali[h.job]||0)+1; G.upah=net; Main.capkan('harian'); Main.simpan(); return net; },

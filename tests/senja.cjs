@@ -31,7 +31,7 @@ function game() {
     addEventListener(k,fn){ (events[k]??=[]).push(fn); }
   };
   const sandbox = {
-    document,console,performance,innerWidth:1280,innerHeight:720,devicePixelRatio:1,
+    document,console,performance,Blob,TextEncoder,innerWidth:1280,innerHeight:720,devicePixelRatio:1,
     setTimeout:fn=>queueMicrotask(fn),clearTimeout:noop,setInterval:fn=>intervals.push(fn),
     requestAnimationFrame:()=>1,cancelAnimationFrame:noop,
     localStorage:{setItem:noop,getItem:()=>null},
@@ -163,4 +163,70 @@ test('Laptop menampilkan durasi tugas, progres dan kontrol suara',async()=>{
   assert.match(element('#isi').innerHTML,/Atur volume dan suara/);
   run("Desk.buka('kelas')");
   assert.match(element('#isi').innerHTML,/Pakai uang game/);
+});
+
+test('88 misi memiliki dua kasus berbeda, bekal, dan rujukan',()=>{
+  const {run}=game();
+  assert.equal(run('MISI.length'),88);
+  assert.equal(run('Object.keys(KASUS_KERJA).length'),88);
+  const errors=run(`MISI.flatMap(m=>{
+    const l=KASUS_KERJA[m.id], a=Catatan.baca(m.id), b=Catatan.baca(m.id,1);
+    return l.length===10&&l.every(x=>typeof x==='string'&&x.trim())
+      &&!!RUJUKAN_KERJA[a.ref]&&RUJUKAN_KERJA[a.ref][1].startsWith('https://')
+      &&a.q!==b.q&&a.a!==a.b&&b.a!==b.b
+      &&Catatan.cocok(a,a.a)&&Catatan.cocok(b,b.a)
+      &&!Catatan.cocok(a,a.b)&&!Catatan.cocok(b,b.b)
+      &&!Catatan.awal(m).includes('undefined')?[]:[m.id];
+  })`);
+  assert.equal(errors.length,0,Array.from(errors).join(', '));
+  assert.ok(run('Catatan.jatuh({t:100,ulang:false},100+3*86400000)'));
+  assert.ok(!run('Catatan.jatuh({t:100,ulang:false},100+3*86400000-1)'));
+  assert.ok(!run('Catatan.jatuh({t:100,ulang:true},100+4*86400000)'));
+});
+
+test('Struk menjaga upah bersih dan tarif berbobot; simpanan lama tidak mengarang data',()=>{
+  const {run}=game();
+  assert.equal(run('Main.rapikan({}).bon.length'),0);
+  run(`Bon.catat({job:'warung',baris:[['Upah',100000],['Bonus',30000],['Ongkos',-10000]],capek:20,durasi:480});
+    G.hari++; Bon.catat({job:'warung',baris:[['Upah',60000]],capek:12,durasi:360})`);
+  assert.equal(run('G.bon[0].bonus'),30000);
+  assert.equal(run('G.bon[0].bersih'),120000);
+  assert.equal(run('Bon.rata(G.bon).warung.tarif'),12857);
+  run('G=Main.rapikan(JSON.parse(JSON.stringify(G)))');
+  assert.equal(run('G.bon.length'),2);
+  assert.equal(run('Bon.data().length'),2);
+  run("G.bon.push({kerja:'warung',menit:null,bersih:100000})");
+  assert.equal(run('Bon.rata(G.bon).warung.tarif'),12857);
+});
+
+test('Cerita pamit mengikuti pekerjaan yang paling sering dimainkan',()=>{
+  const {run}=game();
+  run('G.kerja.prod={tetap:false}');
+  assert.equal(run('Cerita.antre()'),'ibu');
+  for (const j of ['kuli','ojol','warung','gudang','katering','servis']){
+    run(`G.kali={${j}:1}`);
+    assert.equal(run('Cerita.antre()'),'pamit');
+    assert.equal(run('Cerita.pamitPilih()'),j);
+  }
+  run('G.kali={kuli:1,warung:3,servis:3}; G.bon=[{kerja:"servis"}]');
+  assert.equal(run('Cerita.pamitPilih()'),'servis');
+});
+
+test('ZIP utuh menyimpan nama subfolder, UTF-8 dan karya panjang',async()=>{
+  const {run}=game();
+  const isi='Halo, dunia! — '.repeat(1200);
+  const blob=run(`arsipKarya([['a/catatan.txt',${JSON.stringify(isi)}],['b/catatan.txt','kedua']])`);
+  const b=Buffer.from(await blob.arrayBuffer());
+  assert.equal(b.readUInt32LE(0),0x04034b50);
+  assert.equal(b.readUInt16LE(6),0x800);
+  assert.equal(b.readUInt32LE(18),Buffer.byteLength(isi));
+  const nama=b.readUInt16LE(26);
+  assert.equal(b.subarray(30,30+nama).toString(),'a/catatan.txt');
+  assert.equal(b.subarray(30+nama,30+nama+Buffer.byteLength(isi)).toString(),isi);
+  assert.equal(b.readUInt32LE(b.length-22),0x06054b50);
+  assert.equal(b.readUInt16LE(b.length-12),2);
+  assert.throws(()=>run('arsipKarya([["../rahasia","a"]])'),/tidak aman/);
+  assert.throws(()=>run('arsipKarya([["a","a"],["a","b"]])'),/ganda/);
+  run(`G.misi.d1={b:3,karya:[['a/x.txt',${JSON.stringify(isi)}],['b/x.txt','b']]}; G=Main.rapikan(JSON.parse(JSON.stringify(G)))`);
+  assert.equal(run('G.misi.d1.karya[0][1].length'),isi.length);
 });

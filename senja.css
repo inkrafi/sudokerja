@@ -197,3 +197,26 @@ dialog::backdrop { background:#06121ed6 }
   .sorot .besar { width:100% }
   .sorot p { font-size:13px }
 }
+
+/* Buku kerja dan struk: kertas yang sama dengan catatan di kamar. */
+.bekal { background:light-dark(#f8eedb,#24323a); border:1px solid light-dark(#ceb990,#606066); border-left:4px solid #bd8540; padding:14px 16px; margin:12px 0; border-radius:5px; overflow-wrap:anywhere }
+.bekal details { margin-top:8px }
+.bekal summary,.buku summary { cursor:pointer; font-weight:650 }
+.bekal p,.buku p { margin:8px 0 }
+.bekal small { display:block; margin-top:10px }
+.bekal .baris button { min-height:44px; max-width:100%; white-space:normal; text-align:left }
+.buku { display:grid; gap:13px; width:min(740px,calc(100vw - 60px)); max-width:100%; overflow-wrap:anywhere }
+.buku h2 { font-size:clamp(20px,3vw,26px); line-height:1.35 }
+.buku h3 { margin-top:6px }
+.buku form { display:grid; gap:12px }
+.buku label { display:grid; gap:7px; font-weight:550 }
+.buku label:has(input[type=checkbox]),.buku label:has(input[type=radio]) { grid-template-columns:22px 1fr; align-items:start; padding:8px 0; cursor:pointer }
+.buku input[type=checkbox],.buku input[type=radio] { width:20px; height:20px; margin:2px 0 0; accent-color:#ad7837 }
+.buku textarea,.buku input:not([type=checkbox]):not([type=radio]) { min-width:0; width:100% }
+.buku .hasil-kasus { font-weight:600; border-left:3px solid #bd8540; padding-left:12px }
+.buku .hasil-kasus:empty { display:none }
+.buku blockquote { padding-left:12px; border-left:2px solid #bd8540 }
+.buku iframe { width:100%; height:320px; border:1px solid #b6a992; border-radius:4px; background:#f8eedb }
+.buku pre { max-width:100%; overflow:auto; white-space:pre-wrap }
+.buku [hidden],.bekal [hidden] { display:none!important }
+.tarif { margin:5px 0; color:var(--t2); font-size:14px; line-height:1.4; font-variant-numeric:tabular-nums }

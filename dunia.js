@@ -55,13 +55,15 @@ function person(o) {
   const arm=s=>{ const a=grp(()=>{ if (o.stand) { limb([0,0,0],[s*.05,-.27,.01],.052,.042,top); if (s>0) { limb([s*.05,-.27,.01],[-.05,-.17,.22],.04,.03,top); add(sph(.04,12),skin,-.06,-.16,.25); if (!o.tangan) mug(m.mango,-.07,.3,-.2); else o.tangan(); } else { limb([s*.05,-.27,.01],[s*.05,-.5,.06],.04,.03,top); add(sph(.042,12),skin,s*.05,-.54,.07); } } else { limb([0,0,0],[s*.05,-.24,.09],.052,.042,top); limb([s*.05,-.24,.09],[-s*.05,-.185,.32],.04,.03,top); add(sph(1,12),skin,-s*.055,-.18,.36,0,0,0,[.036,.022,.05]); } }); a.position.set(s*.185,.95+k,0); g.add(a); return a; };
   const aL=arm(-1), aR=arm(1);
   const head=grp(()=>{ add(sph(1,28),skin,0,.09,0,0,0,0,[.092,.118,.102]); add(sph(1,18),skin,0,.045,.028,0,0,0,[.068,.062,.07]); add(sph(1,10),skin,0,.082,.103,0,0,0,[.013,.018,.016]);
-    for (const s of [-1,1]) { if (o.style!=='hijab') add(sph(1,10),skin,s*.092,.085,0,0,0,0,[.014,.026,.019]); add(sph(1,12),m.white,s*.034,.1,.086,0,0,0,[.016,.011,.012]); add(sph(1,10),eye,s*.034,.1,.0935,0,0,0,[.009,.0095,.007]); add(box(.032,.006,.008),o.style==='hijab'?eye:hair,s*.035,.128,.094,0,s*.3,-s*.08); if (o.glasses) add(new THREE.TorusGeometry(.024,.0028,6,22),m.black,s*.034,.1,.104,0,s*.15); }
+    for (const s of [-1,1]) { if (o.style!=='hijab') add(sph(1,10),skin,s*.092,.085,0,0,0,0,[.014,.026,.019]); add(box(.032,.006,.008),o.style==='hijab'?eye:hair,s*.035,.128,.094,0,s*.3,-s*.08); if (o.glasses) add(new THREE.TorusGeometry(.024,.0028,6,22),m.black,s*.034,.1,.104,0,s*.15); }
     if (o.glasses) add(box(.022,.003,.003),m.black,0,.104,.107); { const t=new THREE.TorusGeometry(.022,.0042,6,14,PI*.8); add(t,lip,0,.052,.091,0,0,PI*1.1); }
     const cap=(r,th,x,y,z,s,rx=0)=>{ const c=new THREE.SphereGeometry(1,28,18,0,PI*2,0,th); add(c,hair,x,y,z,rx,0,0,s); };
     if (o.style==='hijab') { cap(1,PI*.62,0,.096,-.012,[.114,.136,.122],-.62); add(sph(1,24),hair,0,.05,-.035,0,0,0,[.108,.13,.1]); add(new THREE.TorusGeometry(.083,.022,10,28),hair,0,.082,.04,.08,0,0,[.98,1.26,1]); const d=cyl(.075,.2,.2,26); d.scale(1,1,.78); add(d,hair,0,-.09,0); }
     else { cap(1,PI*.52,0,.105,-.012,[.102,.122,.113],-.42); if (o.style==='bun') { add(sph(.048,16),hair,0,.19,-.1); add(sph(1,16),hair,0,.09,-.045,0,0,0,[.1,.1,.075]); } if (o.style==='long') { add(sph(1,20),hair,0,.02,-.06,0,0,0,[.105,.17,.062]); for (const s of [-1,1]) add(sph(1,14),hair,s*.09,.03,-.012,0,0,0,[.022,.12,.045]); } if (o.style==='quiff') for (let i=-2;i<=2;i++) add(sph(1,12),hair,i*.03,.2-Math.abs(i)*.008,.05,-.4,0,i*.2,[.028,.03,.045]); if (o.beard) add(sph(1,18),hair,0,.022,.032,0,0,0,[.066,.042,.066]); } }); head.position.set(0,1.105+k,.005); g.add(head);
+  // Mata terpisah dari wajah agar kedipan tidak mengubah bentuk kepala.
+  const mata=grp(()=>{ for(const s of [-1,1]) { add(sph(1,12),m.white,s*.034,0,.086,0,0,0,[.016,.011,.012]); add(sph(1,10),eye,s*.034,0,.0935,0,0,0,[.009,.0095,.007]); } },0,.1,0); head.add(mata);
   if (!o.stand) { const c=grp(()=>chair()); g.add(c); c.position.z=-.02; }
-  g.position.set(o.x,0,o.z); g.rotation.y=o.ry; induk().add(g); return {...o,g,head,aL,aR,home:o.ry,ph:rand()*9}; }
+  g.position.set(o.x,0,o.z); g.rotation.y=o.ry; induk().add(g); return {...o,g,head,mata,aL,aR,home:o.ry,ph:rand()*9}; }
 
 /* ---------- cahaya dan langit ---------- */
 const WAKTU=[[5,'#26305e','#e59a72','#ffb98a',1.2,.55],[8,'#8fc1ea','#f7e3cf','#ffe2b8',4.2,1],[12,'#6fb2ec','#dcebf5','#fff6e6',4.6,1.05],[16,'#7fb0dd','#f8dfbd','#ffd79a',4.2,1],[17.8,'#52518b','#ffa469','#ff9f55',2.6,.75],[19,'#17254b','#94526b','#728bbf',.2,.5],[24,'#0b0d24','#232444','#4a4a8c',.12,.45]];
@@ -164,7 +166,25 @@ function kamar() {
   const c=cuaca(sun,hemi,l,.66), biruMalam=new THREE.Color('#89b4e9');
   siang=h=>{ const malam=c(h); hemi.color.set('#fff8ee').lerp(biruMalam,malam); };
   scene.environment=lingkungan('#3a4550','#ad875e');
-  /* barang belanja */ barang=()=>{ papan(); taruh(); gambarLayar(); siang(G.jam); const helmK=G.cerita.helm&&!Cerita.tugasKantor()?G.cerita.helm:'', k=Object.keys(G.beli).join()+helmK; if (k===kunciB) return; kunciB=k; if (barang.g) scene.remove(barang.g); const B=G.beli; barang.g=wadah=new THREE.Group(); scene.add(barang.g); if (helmK) { const h=grp(()=>helmM(helmK),-.07,1.66,1.83); h.rotation.x=-.72; add(cyl(.012,.012,.16,10),m.metal,-.07,1.72,1.9,PI/2); }
+  const kertasBon=canvas(256,352,()=>{}), tintaBon=new THREE.CanvasTexture(kertasBon);
+  tintaBon.colorSpace=THREE.SRGBColorSpace;
+  const struk=pic(tintaBon,.18,.247,-.53,1.53,-1.985,0,{});
+  grp(()=>add(box(.035,.027,.023),m.mango,-.53,1.647,-1.968));
+  let bonTerakhir=null;
+  function cetakBon(){
+    const b=G.bon.at(-1);
+    if(b===bonTerakhir&&bonTerakhir!==null) return;
+    bonTerakhir=b;
+    const g=kertasBon.getContext('2d');
+    g.fillStyle='#f8eedb';g.fillRect(0,0,256,352);
+    g.fillStyle='#362a21';g.font='bold 27px monospace';g.fillText('KOS 07',21,46);
+    g.font='19px monospace';
+    const l=b?['Hari '+b.hari,JOB[b.kerja].n,'-------------','Bersih',rupiah(b.bersih),b.menit?(b.taksir?'Est. ':'')+b.menit+' menit':'Durasi —','-------------','Simpan struk']:['STRUK KERJA','Belum ada','giliran tercatat.','Catat biaya,','upah dan waktu.'];
+    l.forEach((t,i)=>g.fillText(t,15,86+i*28,226));
+    tintaBon.needsUpdate=true;
+  }
+  cetakBon();
+  /* barang belanja */ barang=()=>{ papan(); taruh(); cetakBon(); gambarLayar(); siang(G.jam); const helmK=G.cerita.helm&&!Cerita.tugasKantor()?G.cerita.helm:'', k=Object.keys(G.beli).join()+helmK; if (k===kunciB) return; kunciB=k; if (barang.g) scene.remove(barang.g); const B=G.beli; barang.g=wadah=new THREE.Group(); scene.add(barang.g); if (helmK) { const h=grp(()=>helmM(helmK),-.07,1.66,1.83); h.rotation.x=-.72; add(cyl(.012,.012,.16,10),m.metal,-.07,1.72,1.9,PI/2); }
     if (B.tanaman) grp(()=>{ at(-.12,-1.93,0,()=>{ add(cyl(.07,.055,.11,20),m.pot,0,1.1,0); add(cyl(.062,.062,.01,20),m.soil,0,1.152,0); for (let i=0;i<13;i++) { const a=i*2.4, g=sph(1,8); g.scale(.035,.05,.006); g.rotateX(.9); g.translate(0,.02+i%4*.025,.05+i%3*.03); g.rotateY(a); add(g,i%2?m.leaf:m.leaf2,0,1.16,0); } for (let j=0;j<3;j++) for (let i=0;i<7;i++) { const g=sph(1,8); g.scale(.03,.036,.005); g.rotateZ(i%2?.5:-.5); add(g,i%2?m.leaf:m.leaf2,-.07+j*.07+(i%2?.02:-.02),1.09-i*.055,.09+j*.012); } }); });
     if (B.lampu) { const w=new THREE.MeshBasicMaterial({color:'#ffcf80',toneMapped:false}); grp(()=>{ let p=null; for (let i=0;i<=30;i++) { const x=-1.42+i*.095, y=2.42-Math.sin(i/30*PI*4)**2*.16, q=[x,y,-1.96]; if (p) limb(p,q,.003,.003,m.black); if (i%2) add(sph(.018,8),w,x,y-.03,-1.95); p=q; } }); const [L1]=lampu(-.6,2,-1.6,'#ffb866',3,3,4); scene.remove(L1); wadah.add(L1); }
     if (B.karpet) { const t=tex(512,700,(g,W,H)=>{ g.fillStyle='#d8b56e'; g.fillRect(0,0,W,H); g.strokeStyle='rgba(120,70,20,.35)'; for (let y=0;y<H;y+=7) { g.beginPath(); g.moveTo(0,y); g.lineTo(W,y); g.stroke(); } const p=['#8c2f2f','#1f4f4a','#2b2b45']; for (let i=0;i<3;i++) { g.strokeStyle=p[i]; g.lineWidth=17; g.strokeRect(24+i*32,24+i*32,W-48-i*64,H-48-i*64); } for (let i=0;i<5;i++) { g.fillStyle=p[i%3]; g.beginPath(); const y=170+i*90; g.moveTo(W/2,y-42); g.lineTo(W/2+80,y); g.lineTo(W/2,y+42); g.lineTo(W/2-80,y); g.fill(); } }); const c=new THREE.Mesh(pln(1.15,1.6),M('#fff',{map:t,roughness:1})); c.rotation.x=-PI/2; c.position.set(.3,.007,.35); c.receiveShadow=true; wadah.add(c); }
@@ -180,6 +200,7 @@ function kamar() {
   const kata=(k,t)=>bicara(k,t), acak=(a)=>a[(G.xp+G.hari+G.elus+(acak.n=(acak.n||0)+1))%a.length];
   titikTambah({p:V(.5,.86,-1.72),r:3.4,utama:1,t:()=>G.siap?'Duduk dan buka laptop':'Nyalakan laptop bekas',f:duduk});
   titikTambah({p:V(-1.03,.25,-.1),r:3,t:()=>G.siap?'Tidur sampai besok':'',f:()=>Alur.tidur()});
+  titikTambah({p:struk.position,r:2.3,t:()=>G.siap?'Baca struk kerja':'',f:()=>{ const d=$('#dlg'); d.innerHTML='<div class="buku"><h2>Struk Kos 07</h2>'+Bon.panel()+'<button data-a="tutup">Tutup</button></div>';d.showModal(); }});
   titikTambah({p:V(-1.46,1.68,.05),r:3,t:()=>G.siap?'Lihat papan cap':'',f:()=>{ duduk(()=>Desk.buka('porto')); }});
   titikTambah({p:oyen.position,dy:.14,r:2.6,t:()=>'Elus Oyen',f:()=>{ suka=2.5; hati(oyen.position); Alur.elus(); }});
   titikTambah({p:V(1.17,.72,-.62),r:2.8,t:()=>ka?'Matikan kipas':'Nyalakan kipas',f:()=>{ ka=1-ka; Suara.ruang('kamar',false,ka); Suara.main('saklar'); perbaruiHud(); }});
@@ -264,7 +285,7 @@ function putar(now) { hidup=requestAnimationFrame(putar); const mentah=now-akhir
   if (mode==='jalan'&&!tw) { let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-mv[1], s=(keys.d?1:0)-(keys.a?1:0)+mv[0]; P.yaw+=((keys.arrowleft?1:0)-(keys.arrowright?1:0))*dt*1.7; const l=Math.hypot(f,s); if (l>.08) { const v=laju*dt/Math.max(1,l), dx=(-Math.sin(P.yaw)*f+Math.cos(P.yaw)*s)*v, dz=(-Math.cos(P.yaw)*f-Math.sin(P.yaw)*s)*v; if (!kena(P.x+dx,P.z)) P.x+=dx; if (!kena(P.x,P.z+dz)) P.z+=dz; const b0=Math.floor(bob); bob+=dt*(laju>2.2?2.5:1.9); if (Math.floor(bob)!==b0) Suara.main('langkah'); } }
   if (tw) { tw.t=Math.min(1,tw.t+dt/tw.d); const e=tw.t*tw.t*(3-2*tw.t); P.yaw=tw.y0+(tw.y1-tw.y0)*e; P.pitch=tw.p0+(tw.p1-tw.p0)*e; if (tw.dari) cam.position.lerpVectors(tw.dari,tw.ke,e); if (tw.t>=1) { const k=tw; tw=null; k.akhir?.(); if (!hidup) { cam.rotation.set(P.pitch,P.yaw,0); ren.render(scene,cam); return; } } }
   if (kendali) kendali(dt,keys); else if (mode!=='pindah'&&mode!=='duduk') cam.position.set(P.x,1.55+(G.atur.nyaman||tenang?0:Math.sin(bob*PI*2)*.012),P.z); if (!kendali) cam.rotation.set(P.pitch,P.yaw,0);
-  for (const g of gerak) g(wkt,dt); for (const k in orang) { const o=orang[k], t=wkt+o.ph; o.head.rotation.set(Math.sin(t*.7)*.04,Math.sin(t*.33)*.14,0); if (o.stand) { const a=o.bicara?dekati(o.g.rotation.y,o.muka+0):o.home; o.g.rotation.y+=(a-o.g.rotation.y)*Math.min(1,dt*4); } else if (o.bicara) o.head.rotation.y=Math.max(-1.3,Math.min(1.3,dekati(0,o.muka-o.home))); else { o.aL.rotation.x=Math.sin(t*9)*.03; o.aR.rotation.x=Math.cos(t*8)*.03; } }
+  for (const g of gerak) g(wkt,dt); for (const k in orang) { const o=orang[k], t=wkt+o.ph; const diam=G.atur.nyaman||tenang, fase=(t%(4.2+o.ph*.18)); if(o.mata) o.mata.scale.y=diam?1:fase<.18?Math.max(.05,Math.abs(fase-.09)/.09):1; o.head.rotation.set(diam?0:Math.sin(t*.7)*.04,diam?0:Math.sin(t*.33)*.14,0); if(o.stand) o.aL.rotation.x=diam||!o.bicara?0:-.13*(.5+.5*Math.sin(t*2.2)); if (o.stand) { const a=o.bicara?dekati(o.g.rotation.y,o.muka+0):o.home; o.g.rotation.y+=(a-o.g.rotation.y)*Math.min(1,dt*4); } else if (o.bicara) o.head.rotation.y=Math.max(-1.3,Math.min(1.3,dekati(0,o.muka-o.home))); else { o.aL.rotation.x=Math.sin(t*9)*.03; o.aR.rotation.x=Math.cos(t*8)*.03; } }
   if (panah) { const u=!khusus&&(Hari.wajib()||Cerita.diPintu())&&titik.find(x=>x.pagi)||titik.find(x=>x.utama); panah.visible=!!u&&mode==='jalan'; if (u)  panah.position.set(u.p.x,u.p.y+(u.naik||.36)+(tenang?0:Math.sin(wkt*2.4)*.03*panah.scale.x),u.p.z+.06); panah.rotation.y=tenang?0:wkt*1.2; }
   if (mode==='jalan') pilih(); ren.render(scene,cam);
   if (!document.hidden&&mentah<400) { ukur.push(mentah); if (ukur.length>=50) { const r=ukur.sort((a,b)=>a-b)[25]; ukur=[]; if (r>30&&skala>.55) { skala*=.8; ukuran(); ren.render(scene,cam); /* mengubah ukuran mengosongkan kanvas, jadi gambar ulang supaya tidak berkedip hitam */ } else if (r>38&&ren.shadowMap.enabled) { ren.shadowMap.enabled=false; scene.traverse(o=>{ if (o.material) o.material.needsUpdate=true; }); } } } }

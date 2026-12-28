@@ -34,6 +34,16 @@ python3 -m http.server 8000
 
 Lalu buka http://localhost:8000.
 
+## Belajar di luar cerita
+
+Semua 88 misi punya tujuan, bekal, hasil kerja yang harus diserahkan, rujukan dokumentasi dan dua kasus berbeda. Kasus kedua terbuka tiga hari nyata setelah kasus pertama. Jawaban kasus tidak menggantikan bukti keterampilan; coba kode sendiri, uji, tulis keputusan dan minta tinjauan rekan. Rujukan ditinjau 28 Desember 2026 dan perlu ditinjau ulang saat versi alat berubah.
+
+Struk kerja harian menyimpan upah bersih, biaya, bonus, durasi (termasuk taksiran) dan tenaga. Kelas Python menggunakan contoh Galih dan data pemain untuk menghitung tarif bersih. Buku kerja mencatat transfer keterampilan untuk remote dan kantor. Portofolio bisa diekspor sebagai ZIP pribadi utuh per misi; etalase publik hanya memuat ringkasan pilihan dan CV pribadi dipisahkan dari pengalaman karakter.
+
+Proyek capstone dapat diulang di luar simulator menggunakan [contoh aplikasi lokal](proyek/README.md). Simulasi SQLite, HTTP, MCP, AI dan alat lain di game tidak membuktikan kesiapan produksi. Proyek latihan lokal menggunakan PostgreSQL melalui PGlite, API HTTP dan data fiktif.
+
+Permainan dan semua 88 misi tetap gratis. Tidak ada iklan sungguhan, paywall, maupun transaksi uang asli. Tidak ada jaminan rekrutmen.
+
 ## Pengujian
 
 Jalankan `node --test tests/senja.cjs` dengan Node.js 20 atau lebih baru. Pengujian memakai geometri Three.js asli dengan tiruan DOM, keluaran audio dan renderer. Periksa juga tampilan di HP dan desktop, serta dengarkan pergantian suara dengan headphone.

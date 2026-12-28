@@ -1,0 +1,7 @@
+import {defineConfig} from '@playwright/test'
+const baseURL='http://127.0.0.1:4186'
+export default defineConfig({
+  testMatch:'papan.spec.js',
+  use:{ baseURL,launchOptions:{executablePath:process.env.CHROMIUM_BIN||undefined} },
+  webServer:{command:'node server.js',env:{PORT:'4186',UJI:'1'},url:baseURL,reuseExistingServer:false}
+})

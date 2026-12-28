@@ -2,7 +2,7 @@
 
 **Mulai dari nol, pulang bawa portofolio.** Game simulator 3D di browser untuk belajar kerja IT, dalam bahasa Indonesia.
 
-![Layar judul sudo kerja](sampul.png)
+![Senja di kamar kos, Oyen tidur di samping laptop bekas](assets/senja.webp)
 
 Kamu mulai menganggur di kamar kos dengan laptop bekas. Pasang Ubuntu, kerjakan misi yang selalu mengajar dulu sebelum menguji, kumpulkan portofolio, lalu lamar kerja dan jalani masa percobaan di kantor.
 
@@ -18,6 +18,12 @@ Kamu mulai menganggur di kamar kos dengan laptop bekas. Pasang Ubuntu, kerjakan 
 
 Totalnya 88 misi, termasuk delapan kelas tambahan dan satu proyek besar lima tahap dari basis data sampai rilis. Siang hari pemain bisa kerja harian dalam 3D (kuli bangunan, driver ojol, jaga warung, kurir gudang, cuci piring katering, dan bantu servis HP) untuk membiayai hidup dan kelas berbayar uang permainan. Di tempat kerja itu juga pemain bertemu orang-orang yang nanti menjadi kliennya, sampai akhirnya berpamitan karena diterima kerja. Perusahaan, data, dan sasaran latihan di dalam game semuanya tiruan. Uji keamanan hanya boleh dilakukan pada sistem yang memberimu izin.
 
+## Kamar 07
+
+Pilih **Main tanpa 3D** untuk langsung memakai laptop. Di kamar 3D, gunakan WASD untuk berjalan, seret layar untuk melihat sekitar, lalu tekan E atau tombol interaksi. Lampu belajar dan kipas punya sakelar sendiri.
+
+Ikon pengeras suara di menu, kamar, dan laptop membuka pengaturan musik, suasana, serta efek. Suara baru aktif setelah interaksi. Kipas mengikuti sakelar di kos, hujan mengikuti cuaca permainan, dan suasana mereda saat kamu duduk.
+
 ## Menjalankan di komputer sendiri
 
 Semua berkas statis, tanpa proses build. Dari folder ini:
@@ -27,6 +33,10 @@ python3 -m http.server 8000
 ```
 
 Lalu buka http://localhost:8000.
+
+## Pengujian
+
+Jalankan `node --test tests/senja.cjs` dengan Node.js 20 atau lebih baru. Pengujian memakai geometri Three.js asli dengan tiruan DOM, keluaran audio dan renderer. Periksa juga tampilan di HP dan desktop, serta dengarkan pergantian suara dengan headphone.
 
 ## Menerbitkan
 

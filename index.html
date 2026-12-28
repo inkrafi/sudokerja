@@ -9,13 +9,15 @@
 <meta property="og:title" content="sudo kerja">
 <meta property="og:description" content="Mulai dari nol, pulang bawa portofolio. Game simulator kerja IT dengan 88 misi dan tujuh jalur karier, gratis dan berjalan di browser.">
 <meta property="og:locale" content="id_ID">
-<meta name="theme-color" content="#143f87">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23143f87'/%3E%3Cpath d='M7 9l7 7-7 7' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M18 9h7v14h-7z' fill='white'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#102330">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23102330'/%3E%3Cpath d='M7 9l7 7-7 7' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M18 9h7v14h-7z' fill='%23ffba53'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" as="image" type="image/webp" href="assets/senja.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400..900&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="senja.css">
 </head>
 <body>
 <canvas id="gl" tabindex="-1" aria-label="Kamar 3D" hidden></canvas>
@@ -25,11 +27,11 @@
 <div id="tuas" hidden aria-hidden="true"><i></i></div>
 <div id="ucap" role="dialog" aria-label="Percakapan" hidden></div>
 <div id="pc" hidden>
-  <header id="atas"><span id="jam"></span><div id="stat"></div><button data-a="berdiri">Berdiri</button></header>
+  <header id="atas"><span id="jam"></span><div id="stat"></div><button data-a="audio" data-ikon-suara aria-label="Atur suara" aria-haspopup="dialog"></button><button data-a="berdiri">Berdiri</button></header>
   <nav id="dok" aria-label="Aplikasi"></nav>
   <main id="isi" tabindex="-1"></main>
 </div>
-<section id="judul"></section>
+<section id="judul" aria-label="Menu utama"></section>
 <div id="capbaru" role="dialog" aria-label="Cap baru" hidden></div>
 <div id="pudar" aria-live="polite"></div>
 <div id="kj" hidden></div>

@@ -1,6 +1,6 @@
 /* Keadaan permainan, hadiah, cap, dan bank soal. Tidak menyentuh tampilan selain lewat Kabar. */
 const KUNCI='kamar-3x4-1';
-const awalG=()=>({v:2,nama:'',warna:'biru',wajah:{kulit:2,gaya:0,rambut:0,baju:0,kaca:0},siap:false,hari:1,jam:19,xp:0,uang:150000,tenaga:80,kerjaHari:0,kos:8,tempo:0,kas:[],kali:{},upah:0,kelas:{},jebak:0,cerita:{temu:{},pamit:0,ibu:0,gaji:0,galih:0,helm:''},jalur:'',kerja:{},misi:{},draf:{},cap:{},beli:{},latih:{},hariLatih:[],beruntun:0,rekor:0,mandiri:0,elus:0,tolak:0,tempat:'kamar',tantang:null,atur:{musik:true,efek:true,nyaman:true,ringan:false,kaset:0},akhir:false});
+const awalG=()=>({v:2,nama:'',warna:'biru',wajah:{kulit:2,gaya:0,rambut:0,baju:0,kaca:0},siap:false,hari:1,jam:19,xp:0,uang:150000,tenaga:80,kerjaHari:0,kos:8,tempo:0,kas:[],kali:{},upah:0,kelas:{},jebak:0,cerita:{temu:{},pamit:0,ibu:0,gaji:0,galih:0,helm:''},jalur:'',kerja:{},misi:{},draf:{},cap:{},beli:{},latih:{},hariLatih:[],beruntun:0,rekor:0,mandiri:0,elus:0,tolak:0,tempat:'kamar',tantang:null,atur:{musik:true,efek:true,latar:true,senyap:false,volume:{musik:65,efek:80,latar:70},nyaman:true,ringan:false,kaset:0},akhir:false});
 let G=awalG();
 const rupiah=n=>'Rp'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const Main=(()=>{
@@ -13,7 +13,17 @@ const PINDAH={web:'prod',data:'fde',cloud:'plat'}; // jalur versi lama dan pengg
 function rapikan(o) { // berkas simpanan bisa berasal dari orang lain: ambil hanya bentuk yang dikenal
   const g=awalG(); if (!o||typeof o!=='object') return g; g.nama=teks(o.nama,30); g.warna=o.warna==='merah'?'merah':'biru'; for (const k of ['kulit','gaya','rambut','baju','kaca']) g.wajah[k]=Math.max(0,Math.min({kulit:4,gaya:6,rambut:6,baju:3,kaca:1}[k],Math.floor(angka(o.wajah?.[k],g.wajah[k])))); for (const k of ['siap','akhir']) g[k]=!!o[k]; for (const k of ['hari','jam','xp','uang','beruntun','rekor','mandiri','elus','tolak']) g[k]=Math.max(0,angka(o[k],g[k])); g.jam=Math.min(23,g.jam); /* kerja harian: simpanan lama belum punya bagian ini */ g.tenaga=Math.min(100,Math.max(0,angka(o.tenaga,80))); for (const k of ['kerjaHari','tempo','upah']) g[k]=Math.max(0,angka(o[k])); g.kos='kos' in o?Math.max(1,angka(o.kos,g.hari+7)):g.hari+(o.beli?.kos?30:7); g.kas=Array.isArray(o.kas)?o.kas.slice(-40).filter(Array.isArray).map(x=>[angka(x[0]),teks(x[1],60),angka(x[2])]):[]; for (const k in JOB) if (o.kali?.[k]) g.kali[k]=Math.max(0,angka(o.kali[k])); for (const k of KELAS) if (o.kelas?.[k.id]) g.kelas[k.id]=1; g.jebak=Math.min(2,Math.max(0,Math.floor(angka(o.jebak)))); g.cerita=Cerita.rapi(o.cerita); const jl=PINDAH[o.jalur]||o.jalur; if (Object.hasOwn(JALUR,jl||'')) g.jalur=jl; for (const a in PINDAH) if (o.kerja?.[a]&&!o.kerja[PINDAH[a]]) g.kerja[PINDAH[a]]={tetap:false};
   for (const k of Object.keys(JALUR)) if (o.kerja?.[k]) g.kerja[k]={tetap:!!o.kerja[k].tetap}; for (const m of MISI) { const x=o.misi?.[m.id]; if (x) g.misi[m.id]={b:Math.max(1,Math.min(3,angka(x.b,1))),h:angka(x.h),karya:kerat(x.karya)}; const d=o.draf?.[m.id]; if (d&&typeof d==='object') g.draf[m.id]=d; }
-  for (const k of Object.keys(CAP)) if (o.cap?.[k]) g.cap[k]=angka(o.cap[k],1); for (const [k] of TOKO) if (o.beli?.[k]) g.beli[k]=1; for (const [k,v] of Object.entries(o.latih||{}).slice(0,600)) if (Array.isArray(v)) g.latih[teks(k,40)]=[angka(v[0]),angka(v[1])]; g.hariLatih=Array.isArray(o.hariLatih)?o.hariLatih.map(x=>teks(x,10)).slice(-60):[]; if (o.tempat==='kantor'&&g.kerja[g.jalur]) g.tempat='kantor'; if (TANTANG[o.tantang?.id]) g.tantang={id:o.tantang.id,hari:angka(o.tantang.hari),n:angka(o.tantang.n),ok:!!o.tantang.ok}; for (const k of ['musik','efek','nyaman','ringan']) if (k in (o.atur||{})) g.atur[k]=!!o.atur[k]; g.atur.kaset=angka(o.atur?.kaset)%3; return g; }
+  for (const k of Object.keys(CAP)) if (o.cap?.[k]) g.cap[k]=angka(o.cap[k],1); for (const [k] of TOKO) if (o.beli?.[k]) g.beli[k]=1; for (const [k,v] of Object.entries(o.latih||{}).slice(0,600)) if (Array.isArray(v)) g.latih[teks(k,40)]=[angka(v[0]),angka(v[1])]; g.hariLatih=Array.isArray(o.hariLatih)?o.hariLatih.map(x=>teks(x,10)).slice(-60):[]; if (o.tempat==='kantor'&&g.kerja[g.jalur]) g.tempat='kantor'; if (TANTANG[o.tantang?.id]) g.tantang={id:o.tantang.id,hari:angka(o.tantang.hari),n:angka(o.tantang.n),ok:!!o.tantang.ok};
+  const a=o.atur && typeof o.atur==='object' ? o.atur : {};
+  for (const k of ['musik','efek','senyap','nyaman','ringan']) if (k in a) g.atur[k]=!!a[k];
+  // Sebelum ada jalur suasana, mematikan efek juga mematikan bunyi ruangan.
+  g.atur.latar='latar' in a ? !!a.latar : g.atur.efek;
+  for (const [k,v] of Object.entries(g.atur.volume)) {
+    g.atur.volume[k]=Math.min(100,Math.max(1,Math.round(angka(a.volume?.[k],v))));
+  }
+  g.atur.kaset=Math.abs(Math.trunc(angka(a.kaset)))%Suara.KASET.length;
+  return g;
+}
 const kerat=k=>Array.isArray(k)?k.slice(0,6).map(x=>[teks(x?.[0],60),teks(x?.[1],9000)]):[];
 function muat(d) { let ada=false; try { const s=d?.G||JSON.parse(localStorage.getItem(KUNCI)||'null'); if (s?.v===2) { G=rapikan(s); ada=true; } else { const l=JSON.parse(localStorage.getItem('pemburu-bug-1')||'null'); if (l?.G?.done) { let n=0; for (const m of MISI) if (m.lab&&l.G.done[m.lab]) { const q=l.G.done[m.lab]; G.misi[m.id]={b:q.q>=80?3:2,h:1,karya:[]}; G.xp+=m.xp; n++; } G.lama=n; } } } catch {} return ada; }
 

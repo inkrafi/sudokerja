@@ -129,7 +129,7 @@ const KELAS=[
   {id:'k2',judul:'Menguji agen AI sebelum dilepas',harga:150000,menit:18,isi:'Membaca jejak langkah agen, menandai langkah berbahaya, lalu memasang gerbang rilis.',kenapa:'Pengujian AI diminta di sekitar 56% lowongan AI engineer, dan agen di sekitar separuhnya.',s:'kdn',siap:1},
   {id:'mcp',judul:'Membuat server alat untuk agen (MCP)',harga:150000,menit:20,isi:'Menyambungkan agen ke data warung dengan izin yang dibatasi.',kenapa:'Agen baru berguna kalau bisa memakai alat dengan aman.',siap:1},
   {id:'pg',judul:'PostgreSQL untuk aplikasi sungguhan',harga:175000,menit:20,isi:'Indeks, transaksi, dan migrasi tanpa mematikan aplikasi.',kenapa:'PostgreSQL dipakai lebih dari separuh developer di survei terbaru.',s:'so26',siap:1},
-  {id:'capstone',judul:'Proyek besar: aplikasi kerja harian',harga:350000,menit:45,isi:'Satu aplikasi utuh: basis data, halaman, agen pembantu, uji otomatis, dan rilis.',kenapa:'Satu proyek utuh yang bisa dibuka lebih kuat daripada sepuluh sertifikat.',s:'gov',siap:1,tahap:['cs1','cs2','cs3','cs4','cs5']}
+  {id:'capstone',judul:'Proyek besar: aplikasi kerja harian',harga:350000,menit:45,isi:'Lima latihan simulasi untuk merancang basis data, halaman, agen pembantu, uji otomatis, dan rilis.',kenapa:'Jadikan hasil latihan sebagai rancangan untuk membangun demo yang bisa dicoba orang lain.',s:'gov',siap:1,tahap:['cs1','cs2','cs3','cs4','cs5']}
 ];
 const TOKO=[
   ['tanaman','Tanaman sirih gading',45000,'Hijau, tahan lupa disiram.'],

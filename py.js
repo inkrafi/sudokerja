@@ -67,7 +67,7 @@ function parse(src, l0=0) {
     return simple();
   }
   function def() { const l=at().line+l0; p++; const nm=name(); need('('); const a=params(')'); need(')'); if (eat('->')) expr(); const b=block(); return {t:'def',n:nm,a,b,line:l}; }
-  function params(end) { const a=[]; while (!is(end)) { let st=0; if (eat('**')) st=2; else if (eat('*')) { st=1; if (eat(',')) { a.kwonly=a.length; continue; } } const o={n:name(),st}; if (end===')'&&eat(':')) expr(); if (eat('=')) o.d=expr(); a.push(o); if (!eat(',')) break; } return a; }
+  function params(end) { const a=[]; while (!is(end)) { let st=0; if (eat('**')) st=2; else if (eat('*')) { st=1; if (eat(',')) { a.kwonly=a.length; continue; } } const o={n:name(),st}; if (end===')'&&eat(':')) o.h=expr(); if (eat('=')) o.d=expr(); a.push(o); if (!eat(',')) break; } return a; }
   function simple() { const o=[]; do { if (kind('nl')) break; o.push(small()); } while (eat(';')); if (!kind('nl')&&!kind('eof')) bad(kind('id')||kind('str')||kind('num')?'invalid syntax. Mungkin ada koma atau operator yang kurang':undefined); if (kind('nl')) p++; return o; }
   function small() {
     const t=at(), n=o=>({line:t.line+l0,...o});

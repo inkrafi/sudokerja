@@ -123,13 +123,13 @@ const KOMPAS=[
 /* kelas tambahan. siap: sudah bisa dimainkan. Yang gratis selalu cukup untuk melamar, yang berbayar memperdalam */
 const KELAS=[
   {id:'k1',judul:'Berapa sebenarnya upahmu per jam?',harga:0,menit:12,isi:'Python dan data upah harianmu sendiri. Kamu menghitung kerja mana yang paling menguntungkan setelah ongkos.',kenapa:'Memilih ukuran yang jujur dipakai di semua pekerjaan data, dari laporan toko sampai biaya server.',siap:1},
-  {id:'inggris',judul:'Bahasa Inggris untuk membaca dokumentasi',harga:0,menit:15,isi:'Membaca pesan galat, README, dan tiket kerja tanpa menerjemahkan kata per kata.',kenapa:'Dokumentasi alat baru hampir selalu terbit dalam bahasa Inggris lebih dulu.'},
-  {id:'periksa',judul:'Memeriksa kode buatan AI',harga:0,menit:15,isi:'Menemukan yang salah dari kode yang kelihatannya benar, lalu menulis uji yang membuktikannya.',kenapa:'Banyak developer memakai AI, tetapi hanya sedikit yang percaya begitu saja. Yang bisa memeriksa yang dicari.',s:'so26'},
-  {id:'cv',judul:'CV satu halaman dan wawancara',harga:0,menit:12,isi:'Mengubah misi yang kamu kerjakan menjadi kalimat CV yang jujur dan bisa dibuktikan.',kenapa:'Pemula sekarang diminta menunjukkan aplikasi yang jalan, bukan daftar kursus.',s:'gov'},
+  {id:'inggris',judul:'Bahasa Inggris untuk membaca dokumentasi',harga:0,menit:15,isi:'Membaca pesan galat, README, dan tiket kerja tanpa menerjemahkan kata per kata.',kenapa:'Dokumentasi alat baru hampir selalu terbit dalam bahasa Inggris lebih dulu.',siap:1},
+  {id:'periksa',judul:'Memeriksa kode buatan AI',harga:0,menit:15,isi:'Menemukan yang salah dari kode yang kelihatannya benar, lalu menulis uji yang membuktikannya.',kenapa:'Banyak developer memakai AI, tetapi hanya sedikit yang percaya begitu saja. Yang bisa memeriksa yang dicari.',s:'so26',siap:1},
+  {id:'cv',judul:'CV satu halaman dan wawancara',harga:0,menit:12,isi:'Mengubah misi yang kamu kerjakan menjadi kalimat CV yang jujur dan bisa dibuktikan.',kenapa:'Pemula sekarang diminta menunjukkan aplikasi yang jalan, bukan daftar kursus.',s:'gov',siap:1},
   {id:'k2',judul:'Menguji agen AI sebelum dilepas',harga:150000,menit:18,isi:'Membaca jejak langkah agen, menandai langkah berbahaya, lalu memasang gerbang rilis.',kenapa:'Pengujian AI diminta di sekitar 56% lowongan AI engineer, dan agen di sekitar separuhnya.',s:'kdn',siap:1},
-  {id:'mcp',judul:'Membuat server alat untuk agen (MCP)',harga:150000,menit:20,isi:'Menyambungkan agen ke data warung dengan izin yang dibatasi.',kenapa:'Agen baru berguna kalau bisa memakai alat dengan aman.'},
-  {id:'pg',judul:'PostgreSQL untuk aplikasi sungguhan',harga:175000,menit:20,isi:'Indeks, transaksi, dan migrasi tanpa mematikan aplikasi.',kenapa:'PostgreSQL dipakai lebih dari separuh developer di survei terbaru.',s:'so26'},
-  {id:'capstone',judul:'Proyek besar: aplikasi kerja harian',harga:350000,menit:45,isi:'Satu aplikasi utuh: basis data, halaman, agen pembantu, uji otomatis, dan rilis.',kenapa:'Satu proyek utuh yang bisa dibuka lebih kuat daripada sepuluh sertifikat.',s:'gov'}
+  {id:'mcp',judul:'Membuat server alat untuk agen (MCP)',harga:150000,menit:20,isi:'Menyambungkan agen ke data warung dengan izin yang dibatasi.',kenapa:'Agen baru berguna kalau bisa memakai alat dengan aman.',siap:1},
+  {id:'pg',judul:'PostgreSQL untuk aplikasi sungguhan',harga:175000,menit:20,isi:'Indeks, transaksi, dan migrasi tanpa mematikan aplikasi.',kenapa:'PostgreSQL dipakai lebih dari separuh developer di survei terbaru.',s:'so26',siap:1},
+  {id:'capstone',judul:'Proyek besar: aplikasi kerja harian',harga:350000,menit:45,isi:'Satu aplikasi utuh: basis data, halaman, agen pembantu, uji otomatis, dan rilis.',kenapa:'Satu proyek utuh yang bisa dibuka lebih kuat daripada sepuluh sertifikat.',s:'gov',siap:1,tahap:['cs1','cs2','cs3','cs4','cs5']}
 ];
 const TOKO=[
   ['tanaman','Tanaman sirih gading',45000,'Hijau, tahan lupa disiram.'],
@@ -178,6 +178,7 @@ const CAP={
   rutin:['SEMINGGU','tujuh hari latihan','kotak','merah','Berlatih di tujuh hari berbeda'],
   karya:['PORTOFOLIO','lima karya','kotak','ungu','Mengumpulkan lima karya'],
   lunas:['LUNAS','uang kos','kotak','merah','Membayar kos dari penghasilan sendiri'],
+  utuh:['PROYEK UTUH','lima tahap','bulat','biru','Menyelesaikan proyek besar sampai rilis'],
   betah:['BETAH','kamar sendiri','bulat','ungu','Membeli enam barang untuk kamarmu'],
   oyen:['TEMAN OYEN','dielus lima kali','bulat','merah','Mengelus Oyen lima kali'],
   pamer:['PAMER DIKIT','kartu dibagikan','kotak','hijau','Menyimpan atau membagikan kartumu']

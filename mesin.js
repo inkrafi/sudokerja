@@ -6,18 +6,18 @@ const samaJs=(a,b)=>{ if (typeof a==='number'&&typeof b==='number') return Math.
 
 /* ---------- Python ---------- */
 function py(m,kode) {
-  const mulai=()=>Py.jalankan(kode,{mods:m.modul?m.modul(Py):{},files:{...(m.berkas||{})}}); let r=mulai(); const G=n=>r.env.v[n];
+  let modNow={}; const mulai=()=>Py.jalankan(kode,{mods:modNow=m.modul?m.modul(Py):{},files:{...(m.berkas||{})}}); let r=mulai(); const G=n=>r.env.v[n];
   const p={ kodeSumber:kode, get out() { return r.out; }, get files() { return r.files; }, grafik:()=>r.grafik, ada:n=>G(n)!==undefined, ambil:n=>Py.toJs(G(n)), segar() { r=mulai(); if (globalThis.AI_TIRUAN) AI_TIRUAN.panggil=0; },
-    kode(src,n) { const q=Py.jalankan(src,{env:r.env,mods:m.modul?{...modNow}:{},files:r.files}); if (q.err) throw q.err; return n?Py.toJs(r.env.v[n]):undefined; },
+    kode(src,n) { const q=Py.jalankan(src,{env:r.env,mods:modNow,files:r.files}); if (q.err) throw q.err; return n?Py.toJs(r.env.v[n]):undefined; },
     panggil(n,...a) { if (G(n)===undefined) throw {type:'NameError',msg:`fungsi ${n} belum ada`,saran:'Jangan ganti nama fungsinya, ya.'}; r.env.v.__a=a.map(Py.toPy); const q=Py.jalankan(`__h = ${n}(*__a)`,{env:r.env,files:r.files}); if (q.err) throw q.err; return Py.toJs(r.env.v.__h); },
     sama(n,a,h) { const x=p.panggil(n,...a); return samaJs(x,h)||`${n}(${a.map(tampil).join(', ')}) menghasilkan ${tampil(x)}, seharusnya ${tampil(h)}.`; },
     kira(n,a,h,t=1e-6) { const x=p.panggil(n,...a); return typeof x==='number'&&Math.abs(x-h)<=t||`${n}(${a.map(tampil).join(', ')}) menghasilkan ${tampil(x)}, seharusnya ${tampil(h)}.`; } };
-  const modNow={}; return {out:r.out,err:r.err,p,gambar:m.gambar?.()}; }
+  return {out:r.out,err:r.err,p,gambar:m.gambar?.()}; }
 const nilai=(cek,p)=>cek.map(([n,f])=>{ try { const v=f(p); return {n,ok:v===true,k:typeof v==='string'?v:''}; } catch (e) { if (e?.type) return {n,ok:false,k:`${e.type}: ${e.msg}${e.saran?'. '+e.saran:''}`}; if (e instanceof Error) return {n,ok:false,k:''}; return {n,ok:false,k:''}; } });
 
 /* ---------- SQL ---------- */
 let SQL=null; async function siapSql() { if (SQL) return SQL; if (typeof initSqlJs==='undefined') await skrip('sql-asm.js'); return SQL=await initSqlJs(); }
-async function sql(m,q) { const S=await siapSql(), db=new S.Database(); try { db.run(DATA_TOKO()+(m.siapSql||'')); const go=t=>{ const st=db.exec(t), l=st[st.length-1]; return {kolom:l?.columns||[],baris:l?.values||[],banyak:st.length}; }; let r, err=null; try { r=go(q); } catch (e) { err=sqlErr(e.message); } const h=go(m.solusi); return {r,err,h,go}; } finally { setTimeout(()=>db.close(),0); } }
+async function sql(m,q) { const S=await siapSql(), db=new S.Database(); try { db.run((m.kosong?'':DATA_TOKO())+(m.siapSql||'')); if (m.jalanSql) { const o=m.jalanSql(db,q); return {...o,C:nilai(m.cek,o.S)}; } const go=t=>{ const st=db.exec(t), l=st[st.length-1]; return {kolom:l?.columns||[],baris:l?.values||[],banyak:st.length}; }; let r, err=null; try { r=go(q); } catch (e) { err=sqlErr(e.message); } const h=go(m.solusi); return {r,err,h,go}; } finally { setTimeout(()=>db.close(),0); } }
 const sqlErr=t=>{ let s=''; if (/no such column: (.+)/.test(t)) s='Nama kolom itu tidak ada. Lihat daftar tabel di samping, atau mungkin teksnya lupa diberi tanda petik tunggal.'; else if (/no such table/.test(t)) s='Nama tabelnya salah ketik. Lihat daftar tabel.'; else if (/syntax error/.test(t)) s='Ada bagian yang tidak dimengerti di dekat kata itu. Periksa koma dan urutannya: SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.'; else if (/ambiguous/.test(t)) s='Kolom itu ada di dua tabel. Tulis nama tabelnya, misalnya p.id.'; else if (/misuse of aggregate/.test(t)) s='SUM atau COUNT tidak boleh ada di WHERE. Pakai HAVING.'; return {type:'SQL',msg:t,saran:s}; };
 function bandingSql(m,o) { // daftar periksa untuk kueri
   const {r,err,h}=o, C=[]; const nm=x=>x.kolom.map(k=>k.toLowerCase()); const put=(n,ok,k)=>C.push({n,ok:!!ok,k:ok?'':k||''});

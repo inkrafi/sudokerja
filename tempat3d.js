@@ -137,4 +137,4 @@ TEMPAT.ojol=()=>{ const m=X.m, S=X.scene, cam=X.cam, O=Serab.H, N=KOTA.N, basah=
   X.kendali=langkah; Object.assign(ojol,{langkah,lihat:()=>J}); { const w=O.kini||O.tawar(), a=N[(O.kini||w).dari]; cam.position.set(a[0],1.42,a[1]); cam.rotation.set(-.08,0,0); X.ren.compile(S,cam); }
   function letak(dt,kn=0,rem=0) { const q=J.T.di(J.s), ny=tenangkah(); J.gcg=Math.max(0,J.gcg-dt*2.2); const g=ny?0:J.gcg; pos.x=q.x+Math.cos(q.y)*J.ol; pos.z=q.z-Math.sin(q.y)*J.ol; pos.yaw=q.y; kr=halus(kr,ny?0:-J.vo*.045,dt*7); ayun+=dt*J.v; cam.position.set(pos.x+rr(-1,1)*g*.03,1.42+(ny?0:Math.sin(ayun*1.7)*.006)+Math.sin(g*20)*g*.05,pos.z); const depan=J.T.di(J.s+7); cam.rotation.set(-.085-(rem&&J.v>1&&!ny?.02:0),q.y+dekati(0,depan.y-q.y)*.42-J.vo*.02,kr); kemudi.rotation.z=halus(kemudi.rotation.z,-kn*.09,dt*8); kubah.position.set(pos.x,-6,pos.z); tuju.rotation.y+=dt*1.6; tuju.position.y=4+Math.sin(J.t*2)*.2; }
 };
-return {kuli,ojol}; })();
+return {kuli,ojol,usaha:{tiap:null,sibuk:()=>false,lakukan:()=>{}},langit,hujanan,tandaS,halus,jepit,tenangkah}; })();

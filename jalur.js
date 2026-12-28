@@ -2,6 +2,10 @@
 const SUMBER={
   upah:['Kompas, upah tukang dan kuli per hari (2025)','https://www.kompas.com/properti/read/2025/10/09/103000821/berapa-upah-tukang-dan-kuli-bangunan-per-hari-ini-kisarannya'],
   ojol:['Katadata, riset pendapatan bersih driver ojol (2026)','https://katadata.co.id/digital/startup/6ae97daa05622/riset-mayoritas-driver-ojol-berpendapatan-bersih-di-bawah-rp-100-ribu-per-hari'],
+  gudang:['Kitalulus, lowongan sortir gudang ekspedisi','https://www.kitalulus.com/lowongan/detail/sorter-ekspedisi-spx-depok-jatijajar-roji'],
+  katering:['Glints, lowongan kru katering harian','https://glints.com/id/opportunities/jobs/casual-catering-crew/32d54249-5065-47d9-afc1-0927b10211c1'],
+  toko:['Glints, lowongan penjaga toko sembako','https://glints.com/id/opportunities/jobs/penjaga-toko/6874fcf6-f5dc-43a4-961a-ee813c8f0f10'],
+  servis:['Loker.id, lowongan teknisi handphone','https://www.loker.id/pekerjaan-umum/teknisi/teknisi-handphone-pt-tri-bagus-makmur-semarang.html'],
   kosan:['Mojok, harga kos di Jogja','https://mojok.co/terminal/kos-murah-jogja-makin-susah-600-ribu-cuma-dapat-seadanya/'],
   kdn:['KDnuggets, keahlian AI di lowongan kerja','https://www.kdnuggets.com/the-ai-skills-that-actually-show-up-in-job-postings-right-now'],
   so26:['Survei developer Stack Overflow 2026','https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/'],
@@ -157,6 +161,7 @@ const CAP={
   arsi:['AI ARCHITECT','siap melamar','bulat','hijau','Menyelesaikan misi rumah jalur AI Architect'],
   diterima:['DITERIMA','surat kontrak','kotak','hijau','Lolos wawancara kerja'],
   mundur:['PANTANG MUNDUR','melamar lagi','kotak','merah','Melamar lagi setelah ditolak'],
+  serba:['SERBA BISA','enam pekerjaan','kotak','hijau','Pernah menjalani keenam pekerjaan harian'],
   pamit:['HARI TERAKHIR','pamit baik-baik','kotak','merah','Berpamitan dari kerja harian setelah diterima'],
   gantian:['GANTIAN','membantu teman','bulat','hijau','Membantu Galih sampai diterima kerja'],
   tetap:['KARYAWAN TETAP','masa percobaan selesai','kotak','biru','Menyelesaikan misi kantor'],

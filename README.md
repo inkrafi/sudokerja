@@ -46,7 +46,7 @@ Permainan dan semua 88 misi tetap gratis. Tidak ada iklan sungguhan, paywall, ma
 
 ## Pengujian
 
-Jalankan `node --test tests/senja.cjs` dengan Node.js 20 atau lebih baru. Pengujian memakai geometri Three.js asli dengan tiruan DOM, keluaran audio dan renderer. Periksa juga tampilan di HP dan desktop, serta dengarkan pergantian suara dengan headphone.
+Jalankan `node --test tests/senja.cjs` dengan Node.js 22 atau lebih baru. Pengujian memakai geometri Three.js asli dengan tiruan DOM, keluaran audio dan renderer. Untuk pengujian browser, dari folder `proyek/` jalankan `npm ci`, `npx playwright install chromium`, dan `npm run e2e` (memerlukan Python 3 untuk server statis). Tes memeriksa alur pemain, WebGL, ekspor dan solusi mesin misi. Periksa juga tampilan di perangkat asli dan dengarkan pergantian suara dengan headphone. Panduan sesi pemula dan mentor tersedia di [PLAYTEST.md](PLAYTEST.md).
 
 ## Menerbitkan
 

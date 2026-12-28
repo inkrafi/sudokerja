@@ -19,7 +19,7 @@ npx playwright install chromium
 npm run e2e
 ```
 
-Tes memakai database sementara. Untuk memakai Chromium yang sudah terpasang, atur variabel lingkungan `CHROMIUM_BIN` ke lokasi executable. Linux mungkin memerlukan paket dependensi Chromium.
+Tes memakai database sementara. Tes browser juga membuka game statis dengan Python 3; jalankan `npm run e2e -- --project "papan lokal"` jika hanya ingin menguji proyek ini. Untuk memakai Chromium yang sudah terpasang, atur variabel lingkungan `CHROMIUM_BIN` ke lokasi executable. Linux mungkin memerlukan paket dependensi Chromium.
 
 ## Dari misi ke proyek yang dapat didemokan
 

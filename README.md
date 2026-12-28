@@ -42,7 +42,7 @@ Struk kerja harian menyimpan upah bersih, biaya, bonus, durasi (termasuk taksira
 
 Proyek capstone dapat diulang di luar simulator menggunakan [contoh aplikasi lokal](proyek/README.md). Simulasi SQLite, HTTP, MCP, AI dan alat lain di game tidak membuktikan kesiapan produksi. Proyek latihan lokal menggunakan PostgreSQL melalui PGlite, API HTTP dan data fiktif.
 
-Permainan dan semua 88 misi tetap gratis. Tidak ada iklan sungguhan, paywall, maupun transaksi uang asli. Tidak ada jaminan rekrutmen.
+Permainan dan semua 88 misi tetap gratis. Tidak ada iklan sungguhan, paywall, maupun transaksi uang asli. Tidak ada jaminan rekrutmen. Arah produk, rencana playtest, distribusi dan opsi pendanaan ada di [ROADMAP.md](ROADMAP.md).
 
 ## Pengujian
 

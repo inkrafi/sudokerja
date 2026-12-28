@@ -31,7 +31,7 @@ function game() {
     addEventListener(k,fn){ (events[k]??=[]).push(fn); }
   };
   const sandbox = {
-    document,console,performance,Blob,TextEncoder,innerWidth:1280,innerHeight:720,devicePixelRatio:1,
+    document,console,performance,Blob,TextEncoder,TextDecoder,btoa,atob,innerWidth:1280,innerHeight:720,devicePixelRatio:1,
     setTimeout:fn=>queueMicrotask(fn),clearTimeout:noop,setInterval:fn=>intervals.push(fn),
     requestAnimationFrame:()=>1,cancelAnimationFrame:noop,
     localStorage:{setItem:noop,getItem:()=>null},
@@ -229,4 +229,11 @@ test('ZIP utuh menyimpan nama subfolder, UTF-8 dan karya panjang',async()=>{
   assert.throws(()=>run('arsipKarya([["a","a"],["a","b"]])'),/ganda/);
   run(`G.misi.d1={b:3,karya:[['a/x.txt',${JSON.stringify(isi)}],['b/x.txt','b']]}; G=Main.rapikan(JSON.parse(JSON.stringify(G)))`);
   assert.equal(run('G.misi.d1.karya[0][1].length'),isi.length);
+});
+
+test('Kode cadangan panjang dan non-ASCII tidak membuang draf',()=>{
+  const {run}=game();
+  run("G.draf.d1={kode:'é✓'.repeat(150000)}; G.buku.d1={teks:'catatan uji'}");
+  assert.equal(run('Desk.bacaB(Desk.kodeB(G)).draf.d1.kode.length'),300000);
+  assert.equal(run('Desk.bacaB(Desk.kodeB(G)).buku.d1.teks'),'catatan uji');
 });

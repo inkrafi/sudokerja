@@ -49,7 +49,12 @@ function buka(m) { if (m.id==='k1'&&C().galih>1) return 'Sebelum magangku mulai,
 
 /* ---------- urutan adegan setelah diterima kerja ---------- */
 const tugasKantor=()=>MISI.filter(m=>m.kerja&&G.misi[m.id]).length;
-function antre() { if (!Object.keys(G.kerja).length||tugasKantor()||G.tempat==='kantor') return ''; return !C().pamit&&NM.some(k=>G.kali[k])?'pamit':C().ibu?'':'ibu'; }
+function pamitPilih() {
+  const terakhir=k=>G.bon.findLastIndex(x=>x.kerja===k);
+  return Object.keys(JOB).filter(k=>G.kali[k]>0)
+    .sort((a,b)=>G.kali[b]-G.kali[a]||terakhir(b)-terakhir(a))[0]||'';
+}
+function antre() { if (!Object.keys(G.kerja).length||tugasKantor()||G.tempat==='kantor') return ''; return !C().pamit&&pamitPilih()?'pamit':C().ibu?'':'ibu'; }
 const galihNanti=()=>C().galih<2&&Object.values(G.kerja).some(k=>k.tetap);
 function tujuan() { const a=antre(); return a==='pamit'?{t:'Hari terakhir kerja harian. Pamit dulu',a}:a==='ibu'?{t:'Telepon Ibu, kabari kamu diterima kerja',a}:null; }
 const tujuanAkhir=()=>galihNanti()?{t:G.tempat==='kantor'?'Pulang ke kos, Galih mencarimu':'Galih mengetuk pintu. Bukakan',a:'galih'}:null;
@@ -67,18 +72,30 @@ async function pamitUjang(o) { await kata('ujang','Jadi besok siapa yang antar a
 const pamit3=K=>new Promise(r=>{ const s={}, hud=()=>{ $('#kj').innerHTML=`<div class="hd"><div class="kj1"><p class="kjt"><small>16.30, hari terakhir di proyek</small><b>${!s.darto?'Pamit ke Pak Darto':s.t0&&s.t1?'Pulang: bicara lagi dengan Pak Darto':`Temui ${[!s.t0&&'Pak Slamet',!s.t1&&'Kang Ujang'].filter(Boolean).join(' dan ')}`}</b></p></div></div>`; $('#kj').hidden=false; }, lepas=()=>{ Dunia.tutupUcap(); hud(); };
   K.pamit={ arah:()=>!s.darto||s.t0&&s.t1?'darto':s.t0?'t1':'t0', async darto() { if (!s.darto) { await pamitDarto(); s.darto=1; if (!s.t0||!s.t1) { await kata('darto','Sebelum pulang, temui Slamet dan Ujang dulu. Dari tadi mereka pura-pura sibuk.',['Baik, Pak']); return lepas(); } } const p=await kata('darto',s.t0&&s.t1?'Sana, pulang. Bajumu untuk besok disetrika dari sekarang.':'Slamet dan Ujang masih menunggu, lho.',['Pulang ke kos','Sebentar lagi, Pak']); if (p) return lepas(); if (!s.t1) Hari.catat('Patungan tukang, buat kemeja',50000); usai(); $('#kj').hidden=true; $('#kj').innerHTML=''; r(); },
     async t0() { if (s.t0) { await kata('slamet','Sudah, jangan lama-lama. Nanti saya ikut sedih.',['Oke']); return lepas(); } await pamitSlamet(); s.t0=1; lepas(); }, async t1() { if (s.t1) { await kata('ujang','Kemejanya yang biru, ya. Biar kelihatan pintar.',['Oke']); return lepas(); } await pamitUjang(); s.t1=1; lepas(); } }; hud(); });
-const pamit=kunci(async()=>{ if (antre()!=='pamit') return; const j=G.kali.kuli?'kuli':'ojol', $d=$('#dlg'); $d.open&&$d.close(); Kerja.tinggal(); Main.tidur(); G.tempat='kamar'; G.jam=17; G.kerjaHari=G.hari; Main.simpan();
+const pamit=kunci(async()=>{ if (antre()!=='pamit') return; const j=pamitPilih(), $d=$('#dlg'); $d.open&&$d.close(); Kerja.tinggal(); Main.tidur(); G.tempat='kamar'; G.jam=17; G.kerjaHari=G.hari; Main.simpan();
   if (j==='kuli') { const K=await Serab.lokasi(), tiga=!!K; await Alur.pudar('Hari terakhir di proyek',`Hari ${G.hari}, 16.30. Temboknya sudah lebih tinggi darimu.`,()=>{ if (tiga) { $('#pc').hidden=true; Dunia.masuk('kuli'); } },1400); if (tiga) await pamit3(K); else { const o={judul:'Pamit dari proyek'}; await pamitDarto(o); await pamitSlamet(o); await pamitUjang(o); } }
-  else { const o={lembar:1,judul:'Pamit dari pangkalan'}; await Alur.pudar('Hari terakhir narik',`Hari ${G.hari}, 16.30. Pangkalan dekat stasiun.`,()=>{},1400);
+  else if(j==='ojol') { const o={lembar:1,judul:'Pamit dari pangkalan'}; await Alur.pudar('Hari terakhir narik',`Hari ${G.hari}, 16.30. Pangkalan dekat stasiun.`,()=>{},1400);
     await tanya('jaya','Tumben motormu dicuci. Mau ke mana?',[['Aku diterima kerja di kantor, Bang. Ini hari terakhirku narik.','Serius? Pantas! Tiap nunggu order, orang lain main gim, kamu baca-baca kode.'],['Mau pamit, Bang.','Pamit? Jangan bilang belajar komputermu itu berhasil. Berhasil?! Wah, traktir es teh!']],o);
     await tanya('jaya','Terus kenapa mukamu tegang begitu?',[['Takut tidak bisa, Bang.','Order pertamamu dulu juga nyasar dua kali. Sampai juga, kan? Jalan saja dulu.'],['Kalau gagal, aku balik ke sini ya.','Pangkalan ini tidak ke mana-mana. Tapi jangan dijadikan rencana.'],['Terima kasih sudah sering meminjamkan helm.','Ah, itu. Sebentar, aku ambilkan.']],o);
     await kata('jaya',HELM.ojol.t,['Terima kasih, Bang'],o); C().helm='ojol'; Suara.main('naik'); }
-  Hari.catat('Upah hari terakhir',j==='kuli'?120000:90000); C().pamit=1; Main.capkan('pamit'); Main.simpan(); await telepon(true); });
+  else {
+    const P={
+      warung:['yati','Warung depan','Ini buku bon yang dulu kamu rapikan. Salonnya Bu Neni akhirnya bayar. Makasih, ya.','Di tempat baru, tetap cocokkan catatan dengan kenyataan. Kalau ada selisih, tanya dulu.'],
+      gudang:['aris','Gudang ekspedisi','Rak B hari ini penuh. Tadi anak baru bingung soal label sobek. Aku ajari cara yang sama seperti kamu dulu.','Di kantor pun kerjaannya antre. Jangan malu bilang kalau ada yang tersendat.'],
+      katering:['ijah','Dapur katering','Bak yang biru itu akhirnya kuganti. Ternyata memang kurang satu tempat rendam.','Kalau kerja bareng, lihat bagian mana yang bikin semua orang menunggu. Bantu dari sana.'],
+      servis:['toni','Kios servis HP','HP yang kemarin dicas tiga jam ternyata kabelnya saja yang rusak. Untung belum beli suku cadang.','Di kantor juga begitu. Tulis apa yang sudah dites sebelum mengganti apa pun.']
+    }[j];
+    const o={lembar:1,judul:'Pamit · '+P[1]};
+    await Alur.pudar('Mampir sebentar',P[1]+'. Belum ada giliran kerja hari ini.',()=>{},1000);
+    await kata(P[0],P[2],['Saya ke sini mau pamit. Saya diterima kerja.'],o);
+    await kata(P[0],P[3],['Terima kasih sudah mengajari saya'],o);
+  }
+  if(NM.includes(j)) Hari.catat('Upah hari terakhir',j==='kuli'?120000:90000); C().pamit=1; Main.capkan('pamit'); Main.simpan(); await telepon(true); });
 
 /* ---------- 3. mengabari Ibu, lalu bayaran pertama ---------- */
 const JELAS={gtm:'Membantu usaha kecil menemukan pembeli yang memang butuh barangnya, Bu.',prod:'Membuat aplikasi yang gampang dipakai orang, lalu memperbaikinya terus, Bu.',ai:'Mengajari komputer menjawab pertanyaan, lalu memastikan jawabannya tidak ngawur, Bu.',fde:'Datang ke tempat orang bekerja, melihat susahnya di mana, lalu membuatkan alatnya, Bu.',aman:'Mencari pintu aplikasi yang lupa dikunci sebelum maling menemukannya. Pakai izin, Bu.',plat:'Menyiapkan alat dan jalurnya, supaya teman-teman yang membuat aplikasi bisa kerja cepat, Bu.',arsi:'Menggambar rencananya sebelum orang membangun, Bu. Seperti arsitek rumah, tapi untuk AI.'};
 async function telepon(dariPamit) { const o={p:'Telepon dari kampung',judul:'Telepon ke rumah'}, jk=G.kerja[G.jalur]?G.jalur:Object.keys(G.kerja)[0];
-  await Alur.pudar('Malamnya, di kos',dariPamit?'Helm itu kamu taruh dekat pintu. Ada satu orang lagi yang harus dikabari.':'Ada satu orang yang harus dikabari lebih dulu.',()=>{ Serab.tutup(); Kerja.tinggal(); G.tempat='kamar'; G.jam=Math.max(19,Math.min(22,G.jam)); Main.simpan(); if (Alur.ada3) { $('#pc').hidden=true; Dunia.masuk('kamar'); Dunia.letak(.12,.55,-.2,.02); } else { $('#pc').hidden=false; Desk.buka('misi'); } },1500);
+  await Alur.pudar('Malamnya, di kos',dariPamit?(C().helm?'Helm itu kamu taruh dekat pintu. Ada satu orang lagi yang harus dikabari.':'Kamu pulang. Ada satu orang lagi yang harus dikabari.'):'Ada satu orang yang harus dikabari lebih dulu.',()=>{ Serab.tutup(); Kerja.tinggal(); G.tempat='kamar'; G.jam=Math.max(19,Math.min(22,G.jam)); Main.simpan(); if (Alur.ada3) { $('#pc').hidden=true; Dunia.masuk('kamar'); Dunia.letak(.12,.55,-.2,.02); } else { $('#pc').hidden=false; Desk.buka('misi'); } },1500);
   await tanya('ibu','Halo, Nak? Kok malam-malam telepon. Sehat? Sudah makan?',[['Sehat, Bu. Aku mau kasih kabar. Aku diterima kerja.','Diterima? Sebentar, Ibu kecilkan televisinya dulu. Coba bilang sekali lagi.'],['Bu, duduk dulu. Ada kabar.','Jangan bikin Ibu takut. Diterima kerja? Betul, Nak?']],o);
   const i=await kata('ibu','Kerjanya apa, Nak? Besok pasti ditanya Bu RT, dan Ibu harus bisa jawab.',[JELAS[jk],`${JALUR[jk].nama}, Bu.`,'Pokoknya di depan komputer, Bu.'],o); if (!i) catat(15,'Menjelaskan pekerjaan tanpa istilah itu juga keahlian.');
   await kata('ibu',['Nah, kalau begitu Ibu bisa cerita. Bu RT pasti mengerti.','Apa? Pelan-pelan, Ibu tulis dulu. Pakai huruf apa itu?','Oh, seperti anak Pak RT yang jaga warnet itu, ya? Ya sudah, yang penting halal.'][i],['Lanjut'],o);
@@ -110,4 +127,4 @@ const A={ cpilih:v=>{ const f=janji; janji=null; f?.(+v); }, csurat:(v,b)=>pilih
 /* simpanan bisa berasal dari orang lain, jadi hanya bentuk yang dikenal yang diambil */
 const rapi=o=>{ const g={temu:{},pamit:0,ibu:0,gaji:0,galih:0,helm:''}; if (!o||typeof o!=='object') return g; for (const k in TEMU) if (NM.includes(o.temu?.[k])) g.temu[k]=o.temu[k]; for (const k of ['pamit','ibu','gaji']) g[k]=o[k]?1:0; g.galih=Math.max(0,Math.min(2,Math.floor(+o.galih)||0)); if (NM.includes(o.helm)) g.helm=o.helm; return g; };
 /* panah di kamar menunjuk pintu kalau adegan berikutnya ada di luar */ const diPintu=()=>galihNanti()||antre()==='pamit';
-return {A,TEMU,tamu,temu,buka,antre,tujuan,tujuanAkhir,galihNanti,diPintu,gajiPertama,tugasKantor,rapi,get main() { return main; }}; })();
+return {A,TEMU,tamu,temu,buka,pamitPilih,antre,tujuan,tujuanAkhir,galihNanti,diPintu,gajiPertama,tugasKantor,rapi,get main() { return main; }}; })();

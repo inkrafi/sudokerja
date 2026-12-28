@@ -1,0 +1,13 @@
+{
+  "name": "papan-kos-07",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test uji.test.js",
+    "e2e": "playwright test"
+  },
+  "dependencies": { "@electric-sql/pglite": "0.6.4" },
+  "devDependencies": { "@playwright/test": "1.66.1" }
+}

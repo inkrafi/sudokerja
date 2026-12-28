@@ -1,0 +1,4 @@
+node_modules/
+data-lokal/
+test-results/
+playwright-report/
